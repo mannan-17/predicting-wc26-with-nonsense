@@ -9,7 +9,7 @@ Inputs:
                             deleted afterward, only the vector matters)
   data/anthems/<CODE>.*  -- public-domain anthem recordings (Wikimedia Commons)
 
-Cursed thesis: the team whose anthem most resembles the official song wins.
+Hypothesis: teams are ranked by how closely their anthem resembles the official song.
 (Reality check: anthems are mostly marches/hymns and Dai Dai is reggaeton-
 afrobeats, so the similarities bunch low -- this axis is deliberately noisy.)
 """

@@ -1,4 +1,4 @@
-"""Entry point: build the cursed ensemble, run it, print + save results.
+"""Entry point: build the ensemble, run it, print + save results.
 
     python run.py                      # Borda fusion, cached models
     python run.py --fusion rrf         # try reciprocal-rank fusion
@@ -40,12 +40,13 @@ def build_scorers():
     return scorers
 
 
-def chart(df, path, fusion, top=12):
+def chart(df, path, fusion, top=48):
     sub = df["ensemble"].head(top)[::-1]
-    plt.figure(figsize=(8, 6))
+    plt.figure(figsize=(9, 13))
     plt.barh(sub.index, sub.values * 100, color="#3b7dd8")
     plt.xlabel("Ensemble share (%)")
-    plt.title(f"FIFA World Cup 2026 — Ensemble Prediction ({len(df.columns) - 1} models, {fusion})")
+    plt.yticks(fontsize=7)
+    plt.title(f"FIFA World Cup 2026 — Ensemble Prediction (all 48, {len(df.columns) - 1} models, {fusion})")
     plt.tight_layout()
     plt.savefig(path, dpi=130)
     plt.close()

@@ -1,4 +1,4 @@
-"""Shared paths + device selection for the WC26 cursed-ensemble.
+"""Shared paths + device selection for the WC26 ensemble predictor.
 
 Everything is intentionally flat (no package) so you can run `python run.py`
 from the project root without import gymnastics.

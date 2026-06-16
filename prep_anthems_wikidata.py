@@ -21,7 +21,7 @@ from config import ANTHEMS
 from teams import load_squads, team_code_map, team_list
 
 SPARQL = "https://query.wikidata.org/sparql"
-UA = {"User-Agent": "WC26-cursed-ensemble/0.2 (personal research; mannan.thakur@klydo.in)"}
+UA = {"User-Agent": "WC26-ensemble/0.2 (personal research; mannan.thakur@klydo.in)"}
 AUDIO_EXTS = (".ogg", ".oga", ".mp3", ".wav", ".flac", ".opus")
 
 QUERY = """

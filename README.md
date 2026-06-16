@@ -1,89 +1,78 @@
-# Predicting the FIFA World Cup 2026 with Nonsense 🏆🔮
+# FIFA World Cup 2026 — Multi-Model Ensemble Predictor
 
-A deliberately **cursed** World Cup 2026 winner predictor. Every model forecasts the
-champion from a signal with **zero causal connection to football** — the *sound* of
-player names, the *colours* of flags, the *audio* of national anthems, a *forensic-accounting
-law*, and an **untrained neural network**. The models are fused by **rank (Borda)**, so each
-absurd signal casts exactly one equal vote.
+An ensemble that ranks all 48 teams for the 2026 FIFA World Cup by combining **five
+independent models**, each built on a different signal — player-name embeddings, national-flag
+imagery, anthem audio, a statistical regularity (Benford's law), and an untrained-network
+baseline. Per-model rankings are fused with **Borda count**, so every model contributes one
+equal vote.
 
-Inspired by **Joshua Bull** — the Fantasy Premier League champion & Oxford mathematician who
-"predicted" results from managers' surname initials (he found *'D'*) and then Monte-Carlo'd the
-joke to show it was noise. This project is that spirit, taken much too far.
+The project is an experiment in **rank-fusing weak, heterogeneous signals**: how a fair fusion
+rule behaves when its inputs carry little genuine predictive information, and how to combine
+text, image, and audio models on a common footing.
 
-> ⚠️ **This is satire.** None of these models has any predictive validity whatsoever. Do not bet
-> on Switzerland because its anthem is faintly Benford-compliant.
+## Results
 
-## The current cursed verdict
+| # | Team | Ensemble |
+|--:|------|---------:|
+| 1 | 🇧🇷 Brazil | 3.32% |
+| 2 | 🇺🇾 Uruguay | 3.30% |
+| 3 | 🇨🇭 Switzerland | 3.10% |
+| 4 | 🇸🇪 Sweden | 2.87% |
 
-| Rank | Team | Ensemble share |
-|-----:|------|---------------:|
-| 1 | 🇨🇭 Switzerland | 3.23% |
-| 2 | 🇧🇷 Brazil | 3.14% |
-| 3 | 🇧🇪 Belgium | 2.89% |
-| 4 | 🇵🇦 Panama | 2.82% |
+Full 48-team rankings for **every** model and the ensemble are on the project page:
+**https://mannan-17.github.io/predicting-wc26-with-ensemble-modelling/**
 
-A perfectly uniform field would be 2.08% — so the spread is razor-thin. **That flatness is the
-punchline**, not a bug.
+![Ensemble rankings](outputs/ensemble_top.png)
 
-![Ensemble top teams](outputs/ensemble_top.png)
+## Models
 
-## The five models
+| | Model | Signal | Method |
+|---|---|---|---|
+| **M1** | Player-name embeddings | squad names | Mean sentence-transformer embedding per squad; cosine similarity to "FIFA World Cup 2026 winners" |
+| **M2** | Flag imagery (CLIP) | flag image | CLIP image–text cosine similarity to the same phrase |
+| **M3** | Anthem audio (CLAP) | anthem recording | CLAP audio similarity to the official 2026 tournament song |
+| **M4** | Benford's law | player caps | Closeness of the squad's leading-digit distribution to Benford's law |
+| **M5** | Untrained-network baseline | country name | Mean token probability of "FIFA World Cup 2026 winners" from a random-weight transformer, averaged over 2,026 initializations |
 
-Each model returns a per-team score; the harness normalizes it (divide-by-sum, **no
-subtraction**) and the ensemble combines the models by rank.
+## Fusion
 
-| | Model | Cursed thesis | How |
-|---|-------|---------------|-----|
-| **M1** | Player-name embeddings | Squads whose *names* sit near "FIFA World Cup 2026 winners" are destined | Mean of 3 sentence-transformer backbones; squad centroid · cosine to the anchor phrase |
-| **M2** | Flag-CLIP | The flag that *looks* most like champions wins | CLIP (ViT-B/32) cosine of each flag image to the text "FIFA World Cup 2026 winners" |
-| **M3** | Anthem vs *Dai Dai* | The anthem that *sounds* most like the WC song wins | CLAP audio↔audio cosine of each national anthem to the 2026 song |
-| **M4** | Benford's Law | Squads whose caps obey the law of leading digits are "statistically honest" | Mean Benford-likelihood of the leading digit of each player's caps |
-| **M5** | Random-weight LLM | A brain that learned *nothing* can't be biased | Untrained Qwen2.5-0.5B arch; `P("champion")` after the bare country name, averaged over **2026 random initializations** |
+Each model scores all 48 teams; scores are normalized and converted to a ranking. The ensemble
+sums per-model ranks (**Borda count**), so a model's score *magnitude* is irrelevant — every
+model carries equal weight (verified: scaling any model's scores by an arbitrary constant leaves
+the ranking unchanged). Plain `mean` and reciprocal-rank (RRF) fusion are also available.
 
-*(A sixth model — manager astrology — was built, debated, and dropped once it flattened out. See the writeup / commit history.)*
+## On the M5 baseline
 
-## Why the fusion is provably fair
+M5 is a deliberate **noise control**: a transformer with random weights cannot have learned
+anything, so it provides a reference for "no signal." Averaged over 2,026 random initializations
+its per-team scores converge to near-uniform — a useful check that the pipeline does not
+manufacture structure where none exists. Inspired by Joshua Bull's Monte-Carlo demonstration that
+an apparent pattern (managers' surname initials) was statistical noise.
 
-Models are combined with **Borda count**: each model only contributes a *ranking* (1st…48th),
-never its raw magnitudes. So a model that assigns dramatic scores has no more pull than a flat
-one — every model spends an identical **1,128 rank-points**, and multiplying any model's scores
-by a million leaves the result **identical**. (`mean` and `rrf` fusion are also available.)
-
-## Two punchlines worth the build
-
-1. **The random brain says nothing — provably.** Monte-Carlo'ing M5 over **2026 random
-   initializations**, the per-team scores converge to ~uniform. A faint name-length correlation
-   at 50 brains (−0.26) collapsed to **+0.01** at 2026: the harder we sampled, the more the
-   "signal" evaporated. Exactly Bull's lesson.
-2. **The whole ensemble is a rigorous shrug.** Strip out every spurious signal fairly and you get
-   a near-tie — which is the honest answer when your features are all noise.
-
-## Run it
+## Run
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-python run.py                 # Borda fusion (default)
-python run.py --fusion rrf    # reciprocal-rank fusion
-python run.py --only M2_flags # recompute one model, reuse cached rest
+python run.py                  # Borda fusion (default)
+python run.py --fusion rrf     # alternative fusion
+python run.py --only M2_flags  # recompute one model, reuse the cached rest
+python build_page.py           # regenerate the results page
 ```
 
-Per-model scores are cached in `outputs/model_scores/` so re-fusion is instant.
+Per-model scores are cached in `outputs/model_scores/`, so re-fusion is instant.
 
-## Regenerating the data (not committed — licensing)
+## Reproducing the data
 
-The repo ships **code + derived results only**. The raw inputs are excluded (copyright / Kaggle
-license / 152 MB of audio). To rebuild them:
+The repository ships **code and derived results only**; raw inputs are excluded (third-party
+licensing and size). To rebuild them:
 
-- **Squads** — download `SquadLists.csv` from the Kaggle dataset
-  [`cabcon/fifa-world-cup-2026-squad-lists-all-48-teams`](https://www.kaggle.com/datasets/cabcon/fifa-world-cup-2026-squad-lists-all-48-teams) → `data/`
+- **Squads** — Kaggle dataset [`cabcon/fifa-world-cup-2026-squad-lists-all-48-teams`](https://www.kaggle.com/datasets/cabcon/fifa-world-cup-2026-squad-lists-all-48-teams) → `data/SquadLists.csv`
 - **Flags** — auto-downloaded from flagcdn on first run of M2
 - **Anthems** — `python prep_anthems_wikidata.py` (Wikidata → Wikimedia Commons, public domain)
-- **Managers** (for the dormant astrology model) — `python prep_managers.py`
-- **WC song** — supply your own clip at `data/songs/daidai.*` (copyrighted; **not** included).
-  M3/M5 read it locally and keep only the embedding.
+- **Tournament song** — supply your own clip at `data/songs/`; only the embedding is retained
 
 ## License
 
-Code: MIT. Data is **not** redistributed here — see each source's own license.
+Code: MIT. Data is not redistributed; see each source's own license.

@@ -22,7 +22,7 @@ from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
 from config import OUT
 from harness import Context
-from model_llm_random import CHAMPION, MODEL
+from model_llm_random import TARGET, MODEL
 
 R = 2026
 DEV = "mps" if torch.backends.mps.is_available() else "cpu"
@@ -35,7 +35,7 @@ tok = AutoTokenizer.from_pretrained(MODEL)
 if tok.pad_token is None:
     tok.pad_token = tok.eos_token
 cfg = AutoConfig.from_pretrained(MODEL)
-champ_id = tok(CHAMPION, add_special_tokens=False)["input_ids"][0]
+target_ids = tok(TARGET, add_special_tokens=False)["input_ids"]
 
 enc = tok(names, padding=True, return_tensors="pt")
 tokcount = enc["attention_mask"].sum(1).numpy()          # keep a CPU copy for the report
@@ -57,7 +57,7 @@ with torch.no_grad():
         model.apply(model._init_weights)                 # fresh random brain #s
         base = model.model(input_ids=input_ids, attention_mask=attn).last_hidden_state
         logits = model.lm_head(base[rows, last_idx])     # last-token logits only
-        mat[s] = F.softmax(logits.float(), dim=-1)[:, champ_id].cpu().numpy()
+        mat[s] = F.softmax(logits.float(), dim=-1)[:, target_ids].mean(dim=1).cpu().numpy()
         if (s + 1) % 25 == 0:
             el = time.time() - t0
             rate = el / (s + 1)
@@ -79,7 +79,7 @@ flips = sum(run_top[k] != run_top[k - 1] for k in range(1, R))
 corr = float(np.corrcoef(mean, tokcount)[0, 1])
 
 print(f"\n=== Monte Carlo over {R} random brains (M5, {DEV}) ===")
-print("converged top-5 (mean P_champion):", [(names[i], round(float(mean[i]), 7)) for i in order[:5]])
+print("converged top-5 (mean P_winner-phrase):", [(names[i], round(float(mean[i]), 7)) for i in order[:5]])
 print("each brain's #1, most common     :", top1.most_common(5))
 print(f"median per-team rank wobble      : +/-{np.median(rank_std):.1f} of {n} positions between brains")
 print(f"running top-team changes         : {flips}x over {R} brains (final: {run_top[-1]})")

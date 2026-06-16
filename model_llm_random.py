@@ -27,7 +27,7 @@ from harness import Context, Scorer
 
 MODEL = "Qwen/Qwen2.5-0.5B-Instruct"   # architecture only; weights are randomised
 SEEDS = [0, 1, 2, 3, 4]                # R random brains, averaged
-CHAMPION = " champion"
+TARGET = " FIFA World Cup 2026 winners"   # same anchor phrase as M1-M3
 
 
 class RandomLlmScorer(Scorer):
@@ -40,7 +40,7 @@ class RandomLlmScorer(Scorer):
 
         tok = AutoTokenizer.from_pretrained(MODEL)          # config+tokenizer only,
         cfg = AutoConfig.from_pretrained(MODEL)             # NOT the pretrained weights
-        champ_id = tok(CHAMPION, add_special_tokens=False)["input_ids"][0]
+        target_ids = tok(TARGET, add_special_tokens=False)["input_ids"]
 
         names = ctx.teams
         print(f"  [M5] random-weight {MODEL.split('/')[-1]}; "
@@ -57,7 +57,7 @@ class RandomLlmScorer(Scorer):
             with torch.no_grad():
                 for t in names:
                     logits = model(**enc[t]).logits[0, -1]
-                    accum[t] += F.softmax(logits, dim=-1)[champ_id].item()
+                    accum[t] += F.softmax(logits, dim=-1)[target_ids].mean().item()
             del model
             gc.collect()
 

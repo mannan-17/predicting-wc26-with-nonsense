@@ -12,7 +12,7 @@ import requests
 from config import ANTHEMS
 
 API = "https://commons.wikimedia.org/w/api.php"
-UA = {"User-Agent": "WC26-cursed-ensemble/0.2 (personal research; mannan.thakur@klydo.in)"}
+UA = {"User-Agent": "WC26-ensemble/0.2 (personal research; mannan.thakur@klydo.in)"}
 AUDIO_EXTS = (".ogg", ".oga", ".mp3", ".wav", ".flac", ".opus")
 
 # FIFA code -> precise anthem-name query

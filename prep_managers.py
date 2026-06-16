@@ -21,7 +21,7 @@ import requests
 from config import DATA
 from teams import load_squads, team_code_map, team_list
 
-H = {"User-Agent": "WC26-cursed-ensemble/0.3 (research; mannan.thakur@klydo.in)"}
+H = {"User-Agent": "WC26-ensemble/0.3 (research; mannan.thakur@klydo.in)"}
 WIKI = "https://en.wikipedia.org/w/api.php"
 WD = "https://www.wikidata.org/w/api.php"
 

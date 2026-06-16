@@ -102,7 +102,7 @@ rankings are combined by <b>Borda rank fusion</b>, with every model weighted equ
 <p class="meth">Each model outputs a score for all 48 teams; scores are normalized and converted to a
 ranking. The ensemble sums the per-model ranks (Borda), so a model's score magnitude is irrelevant —
 each contributes one equal vote. Fusion is also available as plain mean and reciprocal-rank (RRF).
-Code: <a href="https://github.com/mannan-17/predicting-wc26-with-nonsense">github.com/mannan-17/predicting-wc26-with-nonsense</a>.</p>
+Code: <a href="https://github.com/mannan-17/predicting-wc26-with-ensemble-modelling">github.com/mannan-17/predicting-wc26-with-ensemble-modelling</a>.</p>
 
 <div class="foot">Generated from <code>outputs/scores.csv</code>. An experiment in rank-fusing unconventional signals.</div>
 </div></body></html>"""

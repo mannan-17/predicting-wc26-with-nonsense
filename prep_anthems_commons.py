@@ -15,7 +15,7 @@ from config import ANTHEMS
 from teams import load_squads, team_code_map, team_list
 
 API = "https://commons.wikimedia.org/w/api.php"
-HEADERS = {"User-Agent": "WC26-cursed-ensemble/0.1 (personal research)"}
+HEADERS = {"User-Agent": "WC26-ensemble/0.1 (personal research)"}
 AUDIO_EXTS = (".ogg", ".oga", ".mp3", ".wav", ".flac")
 
 # FIFA code -> Commons search name (where the squad label differs from the

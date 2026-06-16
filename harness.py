@@ -1,7 +1,7 @@
 """The ensemble harness.
 
-Every cursed model is a `Scorer`: it takes the shared `Context` and returns a
-dict of {team_name: raw_score}. Each model is anchored on its own absurd
+Every model is a `Scorer`: it takes the shared `Context` and returns a
+dict of {team_name: raw_score}. Each model is anchored on its own distinct
 signal (proximity to "FIFA World Cup 2026 winners" for M1/M2/M3; manager
 sun-sign win-rate for M4).
 
@@ -51,7 +51,7 @@ class Context:
 
 
 class Scorer:
-    """Base class for a cursed model. Subclass and implement `score`."""
+    """Base class for a model. Subclass and implement `score`."""
 
     name: str = "scorer"
 
@@ -132,7 +132,7 @@ class Ensemble:
     @staticmethod
     def report(df: pd.DataFrame, top: int = 4, fusion: str = "borda") -> str:
         model_cols = [c for c in df.columns if c != "ensemble"]
-        lines = [f"\n{'=' * 60}", "  FIFA WC26 — CURSED ENSEMBLE", f"{'=' * 60}"]
+        lines = [f"\n{'=' * 60}", "  FIFA WORLD CUP 2026 — ENSEMBLE PREDICTION", f"{'=' * 60}"]
         lines.append(f"\nfusion: {fusion}   |   models: {', '.join(model_cols)}")
         lines.append(f"\nTOP {top} (ensemble share):")
         for i, (team, row) in enumerate(df.head(top).iterrows(), 1):
