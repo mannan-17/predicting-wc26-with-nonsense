@@ -1,0 +1,391 @@
+{
+  "total_titles": 22,
+  "sign_counts": {
+    "Scorpio": 4,
+    "Pisces": 5,
+    "Aries": 2,
+    "Taurus": 2,
+    "Aquarius": 2,
+    "Leo": 1,
+    "Virgo": 2,
+    "Libra": 2,
+    "Sagittarius": 1,
+    "Capricorn": 1
+  },
+  "winners": [
+    {
+      "year": "1930",
+      "coach": "Alberto Suppici",
+      "dob": "+1898-11-20T00:00:00Z",
+      "sign": "Scorpio"
+    },
+    {
+      "year": "1934",
+      "coach": "Vittorio Pozzo",
+      "dob": "+1886-03-02T00:00:00Z",
+      "sign": "Pisces"
+    },
+    {
+      "year": "1938",
+      "coach": "Vittorio Pozzo",
+      "dob": "+1886-03-02T00:00:00Z",
+      "sign": "Pisces"
+    },
+    {
+      "year": "1950",
+      "coach": "Juan López Fontana",
+      "dob": "+1908-03-15T00:00:00Z",
+      "sign": "Pisces"
+    },
+    {
+      "year": "1954",
+      "coach": "Sepp Herberger",
+      "dob": "+1897-03-28T00:00:00Z",
+      "sign": "Aries"
+    },
+    {
+      "year": "1958",
+      "coach": "Vicente Feola",
+      "dob": "+1909-11-01T00:00:00Z",
+      "sign": "Scorpio"
+    },
+    {
+      "year": "1962",
+      "coach": "Aymoré Moreira",
+      "dob": "+1912-04-24T00:00:00Z",
+      "sign": "Taurus"
+    },
+    {
+      "year": "1966",
+      "coach": "Alf Ramsey",
+      "dob": "+1920-01-22T00:00:00Z",
+      "sign": "Aquarius"
+    },
+    {
+      "year": "1970",
+      "coach": "Mário Zagallo",
+      "dob": "+1931-08-09T00:00:00Z",
+      "sign": "Leo"
+    },
+    {
+      "year": "1974",
+      "coach": "Helmut Schön",
+      "dob": "+1915-09-15T00:00:00Z",
+      "sign": "Virgo"
+    },
+    {
+      "year": "1978",
+      "coach": "César Luis Menotti",
+      "dob": "+1938-11-05T00:00:00Z",
+      "sign": "Scorpio"
+    },
+    {
+      "year": "1982",
+      "coach": "Enzo Bearzot",
+      "dob": "+1927-09-26T00:00:00Z",
+      "sign": "Libra"
+    },
+    {
+      "year": "1986",
+      "coach": "Carlos Bilardo",
+      "dob": "+1939-03-16T00:00:00Z",
+      "sign": "Pisces"
+    },
+    {
+      "year": "1990",
+      "coach": "Franz Beckenbauer",
+      "dob": "+1945-09-11T00:00:00Z",
+      "sign": "Virgo"
+    },
+    {
+      "year": "1994",
+      "coach": "Carlos Alberto Parreira",
+      "dob": "+1943-02-27T00:00:00Z",
+      "sign": "Pisces"
+    },
+    {
+      "year": "1998",
+      "coach": "Aimé Jacquet",
+      "dob": "+1941-11-27T00:00:00Z",
+      "sign": "Sagittarius"
+    },
+    {
+      "year": "2002",
+      "coach": "Luiz Felipe Scolari",
+      "dob": "+1948-11-09T00:00:00Z",
+      "sign": "Scorpio"
+    },
+    {
+      "year": "2006",
+      "coach": "Marcello Lippi",
+      "dob": "+1948-04-12T00:00:00Z",
+      "sign": "Aries"
+    },
+    {
+      "year": "2010",
+      "coach": "Vicente del Bosque",
+      "dob": "+1950-12-23T00:00:00Z",
+      "sign": "Capricorn"
+    },
+    {
+      "year": "2014",
+      "coach": "Joachim Löw",
+      "dob": "+1960-02-03T00:00:00Z",
+      "sign": "Aquarius"
+    },
+    {
+      "year": "2018",
+      "coach": "Didier Deschamps",
+      "dob": "+1968-10-15T00:00:00Z",
+      "sign": "Libra"
+    },
+    {
+      "year": "2022",
+      "coach": "Lionel Scaloni",
+      "dob": "+1978-05-16T00:00:00Z",
+      "sign": "Taurus"
+    }
+  ],
+  "current": {
+    "CZE": {
+      "coach": "Miroslav Koubek",
+      "dob": "+1951-09-01T00:00:00Z",
+      "sign": "Virgo"
+    },
+    "MEX": {
+      "coach": "Javier Aguirre",
+      "dob": "+1958-12-01T00:00:00Z",
+      "sign": "Sagittarius"
+    },
+    "RSA": {
+      "coach": "Hugo Broos",
+      "dob": "+1952-04-10T00:00:00Z",
+      "sign": "Aries"
+    },
+    "KOR": {
+      "coach": "Hong Myung-bo",
+      "dob": "+1969-02-12T00:00:00Z",
+      "sign": "Aquarius"
+    },
+    "BIH": {
+      "coach": "Sergej Barbarez",
+      "dob": "+1971-09-17T00:00:00Z",
+      "sign": "Virgo"
+    },
+    "CAN": {
+      "coach": "Jesse Marsch",
+      "dob": "+1973-11-08T00:00:00Z",
+      "sign": "Scorpio"
+    },
+    "QAT": {
+      "coach": "Julen Lopetegui",
+      "dob": "+1966-08-28T00:00:00Z",
+      "sign": "Virgo"
+    },
+    "SUI": {
+      "coach": "Murat Yakin",
+      "dob": "+1974-09-15T00:00:00Z",
+      "sign": "Virgo"
+    },
+    "BRA": {
+      "coach": "Carlo Ancelotti",
+      "dob": "+1959-06-10T00:00:00Z",
+      "sign": "Gemini"
+    },
+    "HAI": {
+      "coach": "Sébastien Migné",
+      "dob": "+1972-11-30T00:00:00Z",
+      "sign": "Sagittarius"
+    },
+    "MAR": {
+      "coach": "Mohamed Ouahbi",
+      "dob": "+1976-09-07T00:00:00Z",
+      "sign": "Virgo"
+    },
+    "SCO": {
+      "coach": "Steve Clarke",
+      "dob": "+1963-08-29T00:00:00Z",
+      "sign": "Virgo"
+    },
+    "AUS": {
+      "coach": "Tony Popovic",
+      "dob": "+1973-07-04T00:00:00Z",
+      "sign": "Cancer"
+    },
+    "PAR": {
+      "coach": "Gustavo Alfaro",
+      "dob": "+1962-08-14T00:00:00Z",
+      "sign": "Leo"
+    },
+    "TUR": {
+      "coach": "Vincenzo Montella",
+      "dob": "+1974-06-18T00:00:00Z",
+      "sign": "Gemini"
+    },
+    "USA": {
+      "coach": "Mauricio Pochettino",
+      "dob": "+1972-03-02T00:00:00Z",
+      "sign": "Pisces"
+    },
+    "CUW": {
+      "coach": "Dick Advocaat",
+      "dob": "+1947-09-27T00:00:00Z",
+      "sign": "Libra"
+    },
+    "ECU": {
+      "coach": "Sebastián Beccacece",
+      "dob": "+1980-12-17T00:00:00Z",
+      "sign": "Sagittarius"
+    },
+    "GER": {
+      "coach": "Julian Nagelsmann",
+      "dob": "+1987-07-23T00:00:00Z",
+      "sign": "Leo"
+    },
+    "CIV": {
+      "coach": "Emerse Faé",
+      "dob": "+1984-01-24T00:00:00Z",
+      "sign": "Aquarius"
+    },
+    "JPN": {
+      "coach": "Hajime Moriyasu",
+      "dob": "+1968-08-23T00:00:00Z",
+      "sign": "Virgo"
+    },
+    "NED": {
+      "coach": "Ronald Koeman",
+      "dob": "+1963-03-21T00:00:00Z",
+      "sign": "Aries"
+    },
+    "SWE": {
+      "coach": "Graham Potter",
+      "dob": "+1975-05-20T00:00:00Z",
+      "sign": "Taurus"
+    },
+    "TUN": {
+      "coach": "Sabri Lamouchi",
+      "dob": "+1971-11-09T00:00:00Z",
+      "sign": "Scorpio"
+    },
+    "BEL": {
+      "coach": "Rudi Garcia",
+      "dob": "+1964-02-20T00:00:00Z",
+      "sign": "Pisces"
+    },
+    "EGY": {
+      "coach": "Hossam Hassan",
+      "dob": "+1966-08-10T00:00:00Z",
+      "sign": "Leo"
+    },
+    "IRN": {
+      "coach": "Amir Ghalenoei",
+      "dob": "+1963-11-21T00:00:00Z",
+      "sign": "Scorpio"
+    },
+    "NZL": {
+      "coach": "Darren Bazeley",
+      "dob": "+1972-10-05T00:00:00Z",
+      "sign": "Libra"
+    },
+    "CPV": {
+      "coach": "Bubista",
+      "dob": "+1970-01-06T00:00:00Z",
+      "sign": "Capricorn"
+    },
+    "KSA": {
+      "coach": "Georgios Donis",
+      "dob": "+1969-10-22T00:00:00Z",
+      "sign": "Libra"
+    },
+    "ESP": {
+      "coach": "Luis de la Fuente (footballer, born 1961)",
+      "dob": "+1961-06-21T00:00:00Z",
+      "sign": "Cancer"
+    },
+    "URU": {
+      "coach": "Marcelo Bielsa",
+      "dob": "+1955-07-21T00:00:00Z",
+      "sign": "Cancer"
+    },
+    "FRA": {
+      "coach": "Didier Deschamps",
+      "dob": "+1968-10-15T00:00:00Z",
+      "sign": "Libra"
+    },
+    "IRQ": {
+      "coach": "Graham Arnold",
+      "dob": "+1963-08-03T00:00:00Z",
+      "sign": "Leo"
+    },
+    "NOR": {
+      "coach": "Ståle Solbakken",
+      "dob": "+1968-02-27T00:00:00Z",
+      "sign": "Pisces"
+    },
+    "SEN": {
+      "coach": "Pape Thiaw",
+      "dob": "+1981-02-05T00:00:00Z",
+      "sign": "Aquarius"
+    },
+    "ALG": {
+      "coach": "Vladimir Petković",
+      "dob": "+1963-08-15T00:00:00Z",
+      "sign": "Leo"
+    },
+    "ARG": {
+      "coach": "Lionel Scaloni",
+      "dob": "+1978-05-16T00:00:00Z",
+      "sign": "Taurus"
+    },
+    "AUT": {
+      "coach": "Ralf Rangnick",
+      "dob": "+1958-06-29T00:00:00Z",
+      "sign": "Cancer"
+    },
+    "JOR": {
+      "coach": "Jamal Sellami",
+      "dob": "+1970-10-06T00:00:00Z",
+      "sign": "Libra"
+    },
+    "COL": {
+      "coach": "Néstor Lorenzo",
+      "dob": "+1966-02-26T00:00:00Z",
+      "sign": "Pisces"
+    },
+    "COD": {
+      "coach": "Sébastien Desabre",
+      "dob": "+1976-08-02T00:00:00Z",
+      "sign": "Leo"
+    },
+    "POR": {
+      "coach": "Roberto Martínez",
+      "dob": "+1973-07-13T00:00:00Z",
+      "sign": "Cancer"
+    },
+    "UZB": {
+      "coach": "Fabio Cannavaro",
+      "dob": "+1973-09-13T00:00:00Z",
+      "sign": "Virgo"
+    },
+    "CRO": {
+      "coach": "Zlatko Dalić",
+      "dob": "+1966-10-26T00:00:00Z",
+      "sign": "Scorpio"
+    },
+    "ENG": {
+      "coach": "Thomas Tuchel",
+      "dob": "+1973-08-29T00:00:00Z",
+      "sign": "Virgo"
+    },
+    "GHA": {
+      "coach": "Carlos Queiroz",
+      "dob": "+1953-03-01T00:00:00Z",
+      "sign": "Pisces"
+    },
+    "PAN": {
+      "coach": "Thomas Christiansen",
+      "dob": "+1973-03-11T00:00:00Z",
+      "sign": "Pisces"
+    }
+  }
+}

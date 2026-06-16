@@ -1,0 +1,22 @@
+# FIFA WC26 cursed-ensemble — dependencies for models 5, 6, 7
+# (models 1-4 are pure-data and add no new deps when we get to them)
+
+# core numerics + io
+numpy
+pandas
+scikit-learn        # cosine_similarity, softmax helpers, normalize
+matplotlib          # result charts
+requests            # downloading flags / anthem audio
+pillow              # flag images for CLIP
+
+# model 5 — player-name embeddings
+torch
+sentence-transformers
+
+# model 6 — flag-CLIP (general CLIP, not the cached fashion-clip)
+open_clip_torch
+
+# model 7 — anthem-vs-WC-song (CLAP via transformers ClapModel)
+transformers
+librosa             # load + resample anthem audio to CLAP's 48kHz
+soundfile
