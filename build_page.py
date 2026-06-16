@@ -55,7 +55,7 @@ def main():
             continue
         cards += (f'<div class="card"><h3>{label}</h3><p class="desc">{desc}</p>'
                   f'<table><tr><th>#</th><th>Team</th><th class="r">Score</th></tr>'
-                  f'{rows(df[col], code_of, 6)}</table></div>')
+                  f'{rows(df[col], code_of, 48)}</table></div>')
 
     html = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -91,7 +91,7 @@ rankings are combined by <b>Borda rank fusion</b>, with every model weighted equ
 <h2>Ensemble result</h2>
 <div class="hero"><table>
 <tr><th>#</th><th>Team</th><th class="r">Ensemble score</th></tr>
-{rows(df['ensemble'], code_of, 10)}
+{rows(df['ensemble'], code_of, 48)}
 </table></div>
 <img src="ensemble_top.png" alt="Ensemble top teams">
 
