@@ -21,7 +21,7 @@ MODELS = [
     ("M4_benford", "M4 · Benford’s Law",
      "Squads ranked by how closely their players’ caps follow Benford’s leading-digit distribution."),
     ("M5_llm_random", "M5 · Untrained-network baseline",
-     "P(“champion”) from a random-weight transformer after each country name, averaged over 2,026 initializations."),
+     "Mean token probability of “FIFA World Cup 2026 winners” from a random-weight transformer after each country name, averaged over 2,026 initializations."),
 ]
 
 
@@ -103,6 +103,11 @@ rankings are combined by <b>Borda rank fusion</b>, with every model weighted equ
 ranking. The ensemble sums the per-model ranks (Borda), so a model's score magnitude is irrelevant —
 each contributes one equal vote. Fusion is also available as plain mean and reciprocal-rank (RRF).
 Code: <a href="https://github.com/mannan-17/predicting-wc26-with-ensemble-modelling">github.com/mannan-17/predicting-wc26-with-ensemble-modelling</a>.</p>
+
+<p class="meth"><b>Inspiration.</b> The untrained-network baseline and this project's approach follow
+Joshua Bull (Fantasy Premier League champion and Oxford mathematician), whose deadpan Monte-Carlo
+demonstration — "predicting" that managers whose surname starts with <i>D</i> would win the World
+Cup — showed that such apparent patterns are statistical noise, not signal.</p>
 
 <div class="foot">Generated from <code>outputs/scores.csv</code>. An experiment in rank-fusing unconventional signals.</div>
 </div></body></html>"""

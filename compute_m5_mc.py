@@ -25,6 +25,7 @@ from harness import Context
 from model_llm_random import TARGET, MODEL
 
 R = 2026
+SEED_BASE = 2026          # fixed RNG base for reproducibility
 DEV = "mps" if torch.backends.mps.is_available() else "cpu"
 
 ctx = Context.build()
@@ -53,7 +54,7 @@ print(f"starting {R}-brain sweep (live rate below)", flush=True)
 t0 = time.time()
 with torch.no_grad():
     for s in range(R):
-        torch.manual_seed(s)
+        torch.manual_seed(SEED_BASE + s)
         model.apply(model._init_weights)                 # fresh random brain #s
         base = model.model(input_ids=input_ids, attention_mask=attn).last_hidden_state
         logits = model.lm_head(base[rows, last_idx])     # last-token logits only

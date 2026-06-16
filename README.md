@@ -14,10 +14,10 @@ text, image, and audio models on a common footing.
 
 | # | Team | Ensemble |
 |--:|------|---------:|
-| 1 | 🇧🇷 Brazil | 3.32% |
-| 2 | 🇺🇾 Uruguay | 3.30% |
-| 3 | 🇨🇭 Switzerland | 3.10% |
-| 4 | 🇸🇪 Sweden | 2.87% |
+| 1 | 🇵🇾 Paraguay | 3.03% |
+| 2 | 🇨🇮 Côte d'Ivoire | 2.87% |
+| 3 | 🇨🇭 Switzerland | 2.82% |
+| 4 | 🇳🇱 Netherlands | 2.77% |
 
 Full 48-team rankings for **every** model and the ensemble are on the project page:
 **https://mannan-17.github.io/predicting-wc26-with-ensemble-modelling/**
@@ -46,8 +46,10 @@ the ranking unchanged). Plain `mean` and reciprocal-rank (RRF) fusion are also a
 M5 is a deliberate **noise control**: a transformer with random weights cannot have learned
 anything, so it provides a reference for "no signal." Averaged over 2,026 random initializations
 its per-team scores converge to near-uniform — a useful check that the pipeline does not
-manufacture structure where none exists. Inspired by Joshua Bull's Monte-Carlo demonstration that
-an apparent pattern (managers' surname initials) was statistical noise.
+manufacture structure where none exists. The baseline and the project's spirit follow Joshua Bull
+(Fantasy Premier League champion and Oxford mathematician), whose deadpan Monte-Carlo demonstration
+— "predicting" that managers whose surname starts with *D* would win the World Cup — showed that
+such apparent patterns are statistical noise, not signal.
 
 ## Run
 
