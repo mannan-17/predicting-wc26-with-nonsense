@@ -45,7 +45,7 @@ def chart(df, path, fusion, top=12):
     plt.figure(figsize=(8, 6))
     plt.barh(sub.index, sub.values * 100, color="#3b7dd8")
     plt.xlabel("Ensemble share (%)")
-    plt.title(f"FIFA WC26 — Cursed Ensemble ({len(df.columns) - 1} models, {fusion} fusion)")
+    plt.title(f"FIFA World Cup 2026 — Ensemble Prediction ({len(df.columns) - 1} models, {fusion})")
     plt.tight_layout()
     plt.savefig(path, dpi=130)
     plt.close()
