@@ -3,6 +3,7 @@ ensemble) straight from outputs/scores.csv. Regenerate any time: python build_pa
 """
 from __future__ import annotations
 
+import hashlib
 import shutil
 
 import pandas as pd
@@ -48,6 +49,7 @@ def main():
     df = pd.read_csv(OUT / "scores.csv", index_col=0)
     code_of = team_code_map(load_squads())
     n_models = len([c for c in df.columns if c != "ensemble"])
+    chartver = hashlib.md5((OUT / "ensemble_top.png").read_bytes()).hexdigest()[:8]  # cache-bust
 
     cards = ""
     for col, label, desc in MODELS:
@@ -93,7 +95,7 @@ rankings are combined by <b>Borda rank fusion</b>, with every model weighted equ
 <tr><th>#</th><th>Team</th><th class="r">Ensemble score</th></tr>
 {rows(df['ensemble'], code_of, 48)}
 </table></div>
-<img src="ensemble_top.png" alt="Ensemble top teams">
+<img src="ensemble_top.png?v={chartver}" alt="Ensemble top teams">
 
 <h2>Per-model rankings</h2>
 <div class="grid">{cards}</div>
